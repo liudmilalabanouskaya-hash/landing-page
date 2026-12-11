@@ -31,7 +31,7 @@ function Registration() {
   }
 
   return (
-    <section className="section section-white" id="registration">
+    <section className="section section-blue" id="registration">
       <div className="container narrow">
         <h2>Registration</h2>
         {submitted ? (

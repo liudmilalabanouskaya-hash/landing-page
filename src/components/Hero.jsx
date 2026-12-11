@@ -13,10 +13,10 @@ function Hero() {
         </p>
         <ul className="hero-details">
           <li>
-            <strong>Date:</strong> October 15, 2026
+            <strong>Date</strong> October 15, 2026
           </li>
           <li>
-            <strong>Location:</strong> Grand Concert Hall, Warsaw
+            <strong>Location</strong> Grand Concert Hall, Warsaw
           </li>
         </ul>
         <button className="btn btn-light" onClick={scrollToRegistration}>

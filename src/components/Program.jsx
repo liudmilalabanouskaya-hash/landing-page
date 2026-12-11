@@ -28,7 +28,7 @@ const schedule = [
 
 function Program() {
   return (
-    <section className="section section-gray" id="program">
+    <section className="section section-dark" id="program">
       <div className="container">
         <h2>Program</h2>
         <div className="timeline">
