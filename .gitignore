@@ -1,2 +1,11 @@
 node_modules
 dist
+
+# Dev server log
+dev.log
+
+# Loose images in the project root (originals and screenshots).
+# Images used by the site live in src/assets and are not affected.
+/*.jpg
+/*.jpeg
+/*.png
