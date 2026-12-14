@@ -1,28 +1,18 @@
 const schedule = [
   {
-    time: '10:00',
-    title: 'Welcome & Opening Remarks',
-    text: 'Coffee, greetings and a short introduction to the day.',
+    time: '14:00',
+    title: 'Start warsztatu malowania',
+    text: 'Zaczynamy w sobotę 19.12 przy Brzeskiej 18.',
   },
   {
-    time: '11:00',
-    title: 'Keynote: Music and Team Culture',
-    text: 'How shared musical experiences build trust at work.',
+    time: 'W trakcie',
+    title: 'DJ set',
+    text: 'Muzyka od dj.delay_abama podczas warsztatu.',
   },
   {
-    time: '13:00',
-    title: 'Lunch & Networking',
-    text: 'Meet colleagues from other teams over a relaxed lunch.',
-  },
-  {
-    time: '14:30',
-    title: 'Workshop: Make Music Together',
-    text: 'A hands-on session where everyone plays, no experience needed.',
-  },
-  {
-    time: '18:00',
-    title: 'Evening Concert',
-    text: 'A live performance by our guest artists to close the day.',
+    time: '16:30–17:00',
+    title: 'Zakończenie',
+    text: 'Całość trwa 2,5–3 godziny.',
   },
 ]
 
@@ -33,7 +23,7 @@ function Program() {
         <h2>Program</h2>
         <div className="timeline">
           {schedule.map((item) => (
-            <div className="timeline-item" key={item.time}>
+            <div className="timeline-item" key={item.title}>
               <div className="timeline-time">{item.time}</div>
               <div className="timeline-card">
                 <h3>{item.title}</h3>

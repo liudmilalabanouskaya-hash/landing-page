@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 function Registration() {
-  const [form, setForm] = useState({ name: '', email: '', company: '' })
+  const [form, setForm] = useState({ name: '', email: '', phone: '' })
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
 
@@ -11,13 +11,19 @@ function Registration() {
 
   const validate = () => {
     const newErrors = {}
-    if (!form.name.trim()) newErrors.name = 'Please enter your full name.'
-    if (!form.email.trim()) {
-      newErrors.email = 'Please enter your email.'
-    } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
-      newErrors.email = 'Please enter a valid email address.'
+    if (!form.name.trim()) newErrors.name = 'Podaj imię i nazwisko.'
+    // E-mail is optional, but if something is typed it must look like an e-mail
+    if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email.trim())) {
+      newErrors.email = 'Podaj poprawny adres e-mail.'
     }
-    if (!form.company.trim()) newErrors.company = 'Please enter your company.'
+    // Phone is required: digits with optional +, spaces, dashes, brackets (9-15 digits)
+    const phone = form.phone.trim()
+    const digits = phone.replace(/\D/g, '')
+    if (!phone) {
+      newErrors.phone = 'Podaj numer telefonu.'
+    } else if (!/^[+\d\s\-()]+$/.test(phone) || digits.length < 9 || digits.length > 15) {
+      newErrors.phone = 'Podaj poprawny numer telefonu.'
+    }
     return newErrors
   }
 
@@ -33,16 +39,19 @@ function Registration() {
   return (
     <section className="section section-blue" id="registration">
       <div className="container narrow">
-        <h2>Registration</h2>
+        <h2>Zapisz się</h2>
         {submitted ? (
           <div className="success-message">
-            <h3>You're registered!</h3>
-            <p>Thank you, {form.name}. We look forward to seeing you on October 15.</p>
+            <h3>Jesteś zapisany/a!</h3>
+            <p>
+              Dziękujemy, {form.name}. Do zobaczenia 19.12 o 14:00 przy
+              Brzeskiej 18 w Warszawie.
+            </p>
           </div>
         ) : (
           <form className="form" onSubmit={handleSubmit} noValidate>
             <label>
-              Full Name
+              Imię i nazwisko
               <input
                 type="text"
                 name="name"
@@ -53,7 +62,7 @@ function Registration() {
               {errors.name && <span className="error">{errors.name}</span>}
             </label>
             <label>
-              Email
+              E-mail (opcjonalnie)
               <input
                 type="email"
                 name="email"
@@ -64,18 +73,18 @@ function Registration() {
               {errors.email && <span className="error">{errors.email}</span>}
             </label>
             <label>
-              Company
+              Numer telefonu
               <input
-                type="text"
-                name="company"
-                value={form.company}
+                type="tel"
+                name="phone"
+                value={form.phone}
                 onChange={handleChange}
-                className={errors.company ? 'invalid' : ''}
+                className={errors.phone ? 'invalid' : ''}
               />
-              {errors.company && <span className="error">{errors.company}</span>}
+              {errors.phone && <span className="error">{errors.phone}</span>}
             </label>
             <button type="submit" className="btn btn-primary">
-              Register
+              Zapisz się
             </button>
           </form>
         )}

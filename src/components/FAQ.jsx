@@ -2,24 +2,24 @@ import { useState } from 'react'
 
 const questions = [
   {
-    q: 'Who can attend the event?',
-    a: 'All employees and invited guests. You do not need any musical experience.',
+    q: 'Gdzie odbywa się wydarzenie?',
+    a: 'Brzeska 18, Warszawa.',
   },
   {
-    q: 'Is the event free?',
-    a: 'Yes. Registration, lunch and the evening concert are free for registered attendees.',
+    q: 'Kiedy i o której godzinie?',
+    a: 'W sobotę 19.12, start o 14:00.',
   },
   {
-    q: 'What should I bring?',
-    a: 'Just yourself and good mood. All instruments for the workshop are provided.',
+    q: 'Ile trwa warsztat?',
+    a: 'Około 2,5–3 godzin.',
   },
   {
-    q: 'Can I bring a guest?',
-    a: 'Each guest needs to register separately, as places are limited.',
+    q: 'Ile kosztuje udział i co jest wliczone w cenę?',
+    a: 'Udział kosztuje 120 zł. Wszystkie materiały, napoje, przekąski i prosecco są wliczone w cenę.',
   },
   {
-    q: 'Will the sessions be recorded?',
-    a: 'The keynote will be recorded and shared with all attendees after the event.',
+    q: 'Gdzie znajdę więcej informacji?',
+    a: 'Na Instagramie: @flexi_pl oraz @dj.delay_abama.',
   },
 ]
 
@@ -33,7 +33,7 @@ function FAQ() {
   return (
     <section className="section section-gray" id="faq">
       <div className="container narrow">
-        <h2>Frequently Asked Questions</h2>
+        <h2>Najczęstsze pytania</h2>
         {questions.map((item, index) => {
           const isOpen = openIndex === index
           return (
