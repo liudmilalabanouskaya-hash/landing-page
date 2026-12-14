@@ -1,4 +1,5 @@
 import { useLanguage } from '../i18n/LanguageContext'
+import Reveal from './Reveal'
 
 function About() {
   const { t } = useLanguage()
@@ -6,9 +7,9 @@ function About() {
   return (
     <section className="section section-white" id="about">
       <div className="container narrow">
-        <h2>{t.about.title}</h2>
-        <p>{t.about.p1}</p>
-        <p>{t.about.p2}</p>
+        <Reveal as="h2">{t.about.title}</Reveal>
+        <Reveal as="p" delay={0.1}>{t.about.p1}</Reveal>
+        <Reveal as="p" delay={0.2}>{t.about.p2}</Reveal>
       </div>
     </section>
   )

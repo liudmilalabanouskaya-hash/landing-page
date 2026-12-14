@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
+import Reveal from './Reveal'
 
 function FAQ() {
   const { t } = useLanguage()
@@ -12,11 +13,11 @@ function FAQ() {
   return (
     <section className="section section-gray" id="faq">
       <div className="container narrow">
-        <h2>{t.faq.title}</h2>
+        <Reveal as="h2">{t.faq.title}</Reveal>
         {t.faq.items.map((item, index) => {
           const isOpen = openIndex === index
           return (
-            <div className={`faq-item ${isOpen ? 'open' : ''}`} key={index}>
+            <Reveal className={`faq-item ${isOpen ? 'open' : ''}`} delay={index * 0.08} key={index}>
               <button
                 className="faq-question"
                 onClick={() => toggle(index)}
@@ -26,7 +27,7 @@ function FAQ() {
                 <span className="faq-icon">{isOpen ? '−' : '+'}</span>
               </button>
               {isOpen && <p className="faq-answer">{item.a}</p>}
-            </div>
+            </Reveal>
           )
         })}
       </div>

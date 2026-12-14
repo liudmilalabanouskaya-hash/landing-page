@@ -201,6 +201,40 @@ h3 {
   outline-offset: 1px;
 }
 
+/* ---------- Scroll animation (fade in + slide up when scrolled into view) ---------- */
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.visible {
+  opacity: 1;
+  /* "backwards" = the animation only controls the element while it plays,
+     so the hover lift effects on cards and photos keep working afterwards */
+  animation: reveal-up 0.7s ease-out backwards;
+  animation-delay: var(--reveal-delay, 0s);
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* People who turned off animations on their device just see everything right away */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+    animation: none;
+  }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {

@@ -8,6 +8,7 @@ import studioWide from '../assets/gallery/studio-wide.jpg'
 import giraffePainting from '../assets/gallery/giraffe-painting.jpg'
 import instructor from '../assets/gallery/instructor.jpg'
 import { useLanguage } from '../i18n/LanguageContext'
+import Reveal from './Reveal'
 
 // Photo files in display order. "key" points to the caption in the translations.
 const photos = [
@@ -28,12 +29,13 @@ function Gallery() {
   return (
     <section className="section section-gray" id="gallery">
       <div className="container">
-        <h2>{t.gallery.title}</h2>
+        <Reveal as="h2">{t.gallery.title}</Reveal>
         <div className="gallery-grid">
-          {photos.map((photo) => (
-            <figure className="gallery-item" key={photo.key}>
+          {photos.map((photo, index) => (
+            // The grid has 3 columns, so photos in the same row appear one after another
+            <Reveal as="figure" className="gallery-item" delay={(index % 3) * 0.1} key={photo.key}>
               <img src={photo.src} alt={t.gallery.alts[photo.key]} loading="lazy" />
-            </figure>
+            </Reveal>
           ))}
         </div>
       </div>

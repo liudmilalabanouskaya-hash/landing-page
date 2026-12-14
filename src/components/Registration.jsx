@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
+import Reveal from './Reveal'
 
 function Registration() {
   const { t } = useLanguage()
@@ -45,14 +46,14 @@ function Registration() {
   return (
     <section className="section section-blue" id="registration">
       <div className="container narrow">
-        <h2>{r.title}</h2>
+        <Reveal as="h2">{r.title}</Reveal>
         {submitted ? (
-          <div className="success-message">
+          <Reveal className="success-message">
             <h3>{r.successTitle}</h3>
             <p>{r.success(form.name)}</p>
-          </div>
+          </Reveal>
         ) : (
-          <form className="form" onSubmit={handleSubmit} noValidate>
+          <Reveal as="form" className="form" delay={0.1} onSubmit={handleSubmit} noValidate>
             <label>
               {r.name}
               <input
@@ -89,7 +90,7 @@ function Registration() {
             <button type="submit" className="btn btn-primary">
               {r.submit}
             </button>
-          </form>
+          </Reveal>
         )}
       </div>
     </section>
