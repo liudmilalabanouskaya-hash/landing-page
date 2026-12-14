@@ -1,4 +1,5 @@
 import logo from '../assets/delay-abama-logo.png'
+import Countdown from './Countdown'
 
 function Hero() {
   const scrollToRegistration = () => {
@@ -22,6 +23,7 @@ function Hero() {
           Warsztat malowania <span className="hero-plus">+ DJ set</span>
         </h1>
         <p className="hero-subtitle">Przytulna i luźna atmosfera.</p>
+        <Countdown />
         <ul className="hero-details">
           <li>
             <strong>Data</strong> 19.12, sobota, start o 14:00
