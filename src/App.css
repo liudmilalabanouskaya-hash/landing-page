@@ -690,6 +690,54 @@ h3 {
   margin-top: 6px;
 }
 
+.form .btn-primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Hidden bot trap: moved far off-screen (people never see it) */
+.form-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Consent checkbox with its text next to it */
+.form .consent {
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.form .consent input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  padding: 0;
+  accent-color: var(--terracotta);
+  cursor: pointer;
+}
+
+/* Problem with sending the whole form (not one field) */
+.form-error {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--error);
+  color: var(--error);
+  font-size: 0.95rem;
+}
+
 .success-message {
   background: var(--cream-bg);
   color: var(--text);

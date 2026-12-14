@@ -102,15 +102,23 @@ const pl = {
     email: 'E-mail (opcjonalnie)',
     phone: 'Numer telefonu',
     submit: 'Zapisz się',
+    sending: 'Wysyłanie...',
+    consent:
+      'Zgadzam się na przetwarzanie moich danych (imię, telefon, e-mail) przez organizatorów wyłącznie w celu organizacji tego wydarzenia.',
     errors: {
       nameRequired: 'Podaj imię i nazwisko.',
       emailInvalid: 'Podaj poprawny adres e-mail.',
       phoneRequired: 'Podaj numer telefonu.',
       phoneInvalid: 'Podaj poprawny numer telefonu.',
+      consentRequired: 'Zaznacz zgodę, aby się zapisać.',
+      duplicate: 'Ten numer telefonu jest już zapisany.',
+      sendFailed: 'Nie udało się wysłać zgłoszenia. Spróbuj ponownie lub napisz do nas na Instagramie.',
     },
     successTitle: 'Jesteś zapisany/a!',
     success: (name) =>
       `Dziękujemy, ${name}. Do zobaczenia 19.12 o 14:00 przy Brzeskiej 18 w Warszawie.`,
+    fullTitle: 'Brak wolnych miejsc',
+    fullText: 'Wszystkie miejsca na warsztat są już zajęte. Napisz do nas na Instagramie, aby dowiedzieć się o kolejnych terminach.',
   },
 }
 
@@ -213,15 +221,23 @@ const en = {
     email: 'E-mail (optional)',
     phone: 'Phone number',
     submit: 'Register',
+    sending: 'Sending...',
+    consent:
+      'I agree that the organizers may use my details (name, phone, e-mail) only to organize this event.',
     errors: {
       nameRequired: 'Please enter your full name.',
       emailInvalid: 'Please enter a valid e-mail address.',
       phoneRequired: 'Please enter your phone number.',
       phoneInvalid: 'Please enter a valid phone number.',
+      consentRequired: 'Please tick the box to register.',
+      duplicate: 'This phone number is already registered.',
+      sendFailed: 'Your registration could not be sent. Please try again or message us on Instagram.',
     },
     successTitle: "You're registered!",
     success: (name) =>
       `Thank you, ${name}. See you on 19.12 at 14:00 at Brzeska 18 in Warsaw.`,
+    fullTitle: 'Sold out',
+    fullText: 'All seats for the workshop are taken. Message us on Instagram to hear about the next dates.',
   },
 }
 
@@ -324,15 +340,23 @@ const ru = {
     email: 'E-mail (необязательно)',
     phone: 'Номер телефона',
     submit: 'Записаться',
+    sending: 'Отправка...',
+    consent:
+      'Я согласен/на, чтобы организаторы использовали мои данные (имя, телефон, e-mail) только для организации этого мероприятия.',
     errors: {
       nameRequired: 'Укажите имя и фамилию.',
       emailInvalid: 'Укажите корректный адрес e-mail.',
       phoneRequired: 'Укажите номер телефона.',
       phoneInvalid: 'Укажите корректный номер телефона.',
+      consentRequired: 'Поставьте галочку, чтобы записаться.',
+      duplicate: 'Этот номер телефона уже записан.',
+      sendFailed: 'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Instagram.',
     },
     successTitle: 'Вы записаны!',
     success: (name) =>
       `Спасибо, ${name}. До встречи 19.12 в 14:00 по адресу Brzeska 18 в Варшаве.`,
+    fullTitle: 'Мест нет',
+    fullText: 'Все места на мастер-класс заняты. Напишите нам в Instagram, чтобы узнать о следующих датах.',
   },
 }
 
