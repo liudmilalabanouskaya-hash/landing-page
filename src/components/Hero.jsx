@@ -8,6 +8,7 @@ function Hero() {
 
   return (
     <section className="hero">
+      <Countdown />
       <a
         className="hero-logo"
         href="https://www.instagram.com/dj.delay_abama"
@@ -23,7 +24,6 @@ function Hero() {
           Warsztat malowania <span className="hero-plus">+ DJ set</span>
         </h1>
         <p className="hero-subtitle">Przytulna i luźna atmosfera.</p>
-        <Countdown />
         <ul className="hero-details">
           <li>
             <strong>Data</strong> 19.12, sobota, start o 14:00

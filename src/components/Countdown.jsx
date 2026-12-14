@@ -31,22 +31,21 @@ function Countdown() {
 
   if (!timeLeft) {
     return (
-      <div className="countdown countdown-started" role="status">
-        Event Started!
+      <div className="countdown" role="status">
+        <div className="countdown-started">Event Started!</div>
       </div>
     )
   }
 
   return (
     <div className="countdown" role="timer" aria-label="Czas do rozpoczęcia wydarzenia">
-      <div className="countdown-box">
-        <span className="countdown-number">{timeLeft.days}</span>
-        <span className="countdown-label">{timeLeft.days === 1 ? 'Day' : 'Days'}</span>
-      </div>
-      <div className="countdown-box">
-        <span className="countdown-number">{timeLeft.hours}</span>
-        <span className="countdown-label">{timeLeft.hours === 1 ? 'Hour' : 'Hours'}</span>
-      </div>
+      <p className="countdown-title">SOON!</p>
+      <p className="countdown-text">
+        <span className="countdown-number">{timeLeft.days}</span>{' '}
+        {timeLeft.days === 1 ? 'day' : 'days'}{' '}
+        <span className="countdown-number">{timeLeft.hours}</span>{' '}
+        {timeLeft.hours === 1 ? 'hour' : 'hours'} left
+      </p>
     </div>
   )
 }
