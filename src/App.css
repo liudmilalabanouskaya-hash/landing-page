@@ -400,6 +400,13 @@ h3 {
   margin: 0 auto 20px;
 }
 
+.avatar-logo {
+  display: block;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(122, 80, 50, 0.2);
+}
+
 .speaker-card h3 {
   margin-bottom: 4px;
 }

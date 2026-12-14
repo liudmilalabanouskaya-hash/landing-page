@@ -1,12 +1,15 @@
+import flexiLogo from '../assets/hosts/flexi-pl-logo.png'
+import delayAbamaLogo from '../assets/hosts/dj-delay-abama-logo.png'
+
 const hosts = [
   {
-    initials: 'FP',
+    logo: flexiLogo,
     name: 'flexi_pl',
     role: 'Warsztat malowania',
     handle: 'flexi_pl',
   },
   {
-    initials: 'DA',
+    logo: delayAbamaLogo,
     name: 'dj.delay_abama',
     role: 'DJ set',
     handle: 'dj.delay_abama',
@@ -21,7 +24,11 @@ function Speakers() {
         <div className="speakers-grid speakers-grid-two">
           {hosts.map((host) => (
             <div className="speaker-card" key={host.handle}>
-              <div className="avatar">{host.initials}</div>
+              <img
+                className="avatar avatar-logo"
+                src={host.logo}
+                alt={`Logo ${host.name}`}
+              />
               <h3>{host.name}</h3>
               <p className="speaker-role">{host.role}</p>
               <p>
