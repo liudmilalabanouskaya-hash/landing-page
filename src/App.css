@@ -419,6 +419,38 @@ h3 {
   color: var(--pink);
 }
 
+/* ---------- Gallery ---------- */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--brown);
+  box-shadow: 0 8px 28px rgba(122, 80, 50, 0.15);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(122, 80, 50, 0.25);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------- FAQ ---------- */
 
 .faq-item {
@@ -560,6 +592,11 @@ h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 600px;
+  }
+
   .hero h1 {
     font-size: 3.8rem;
   }
@@ -618,6 +655,14 @@ h3 {
   .speakers-grid,
   .speakers-grid-two {
     grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    gap: 12px;
+  }
+
+  .gallery-item {
+    border-radius: 14px;
   }
 
   .timeline-item {
