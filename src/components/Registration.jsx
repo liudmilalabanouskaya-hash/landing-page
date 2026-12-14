@@ -1,7 +1,11 @@
 import { useState } from 'react'
+import { useLanguage } from '../i18n/LanguageContext'
 
 function Registration() {
+  const { t } = useLanguage()
   const [form, setForm] = useState({ name: '', email: '', phone: '' })
+  // Errors are stored as codes (e.g. 'nameRequired'), not text,
+  // so they change language together with the rest of the page.
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
 
@@ -11,18 +15,18 @@ function Registration() {
 
   const validate = () => {
     const newErrors = {}
-    if (!form.name.trim()) newErrors.name = 'Podaj imię i nazwisko.'
+    if (!form.name.trim()) newErrors.name = 'nameRequired'
     // E-mail is optional, but if something is typed it must look like an e-mail
     if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email.trim())) {
-      newErrors.email = 'Podaj poprawny adres e-mail.'
+      newErrors.email = 'emailInvalid'
     }
     // Phone is required: digits with optional +, spaces, dashes, brackets (9-15 digits)
     const phone = form.phone.trim()
     const digits = phone.replace(/\D/g, '')
     if (!phone) {
-      newErrors.phone = 'Podaj numer telefonu.'
+      newErrors.phone = 'phoneRequired'
     } else if (!/^[+\d\s\-()]+$/.test(phone) || digits.length < 9 || digits.length > 15) {
-      newErrors.phone = 'Podaj poprawny numer telefonu.'
+      newErrors.phone = 'phoneInvalid'
     }
     return newErrors
   }
@@ -36,22 +40,21 @@ function Registration() {
     }
   }
 
+  const r = t.registration
+
   return (
     <section className="section section-blue" id="registration">
       <div className="container narrow">
-        <h2>Zapisz się</h2>
+        <h2>{r.title}</h2>
         {submitted ? (
           <div className="success-message">
-            <h3>Jesteś zapisany/a!</h3>
-            <p>
-              Dziękujemy, {form.name}. Do zobaczenia 19.12 o 14:00 przy
-              Brzeskiej 18 w Warszawie.
-            </p>
+            <h3>{r.successTitle}</h3>
+            <p>{r.success(form.name)}</p>
           </div>
         ) : (
           <form className="form" onSubmit={handleSubmit} noValidate>
             <label>
-              Imię i nazwisko
+              {r.name}
               <input
                 type="text"
                 name="name"
@@ -59,10 +62,10 @@ function Registration() {
                 onChange={handleChange}
                 className={errors.name ? 'invalid' : ''}
               />
-              {errors.name && <span className="error">{errors.name}</span>}
+              {errors.name && <span className="error">{r.errors[errors.name]}</span>}
             </label>
             <label>
-              E-mail (opcjonalnie)
+              {r.email}
               <input
                 type="email"
                 name="email"
@@ -70,10 +73,10 @@ function Registration() {
                 onChange={handleChange}
                 className={errors.email ? 'invalid' : ''}
               />
-              {errors.email && <span className="error">{errors.email}</span>}
+              {errors.email && <span className="error">{r.errors[errors.email]}</span>}
             </label>
             <label>
-              Numer telefonu
+              {r.phone}
               <input
                 type="tel"
                 name="phone"
@@ -81,10 +84,10 @@ function Registration() {
                 onChange={handleChange}
                 className={errors.phone ? 'invalid' : ''}
               />
-              {errors.phone && <span className="error">{errors.phone}</span>}
+              {errors.phone && <span className="error">{r.errors[errors.phone]}</span>}
             </label>
             <button type="submit" className="btn btn-primary">
-              Zapisz się
+              {r.submit}
             </button>
           </form>
         )}

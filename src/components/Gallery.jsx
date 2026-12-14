@@ -7,28 +7,32 @@ import studioDog from '../assets/gallery/studio-dog.jpg'
 import studioWide from '../assets/gallery/studio-wide.jpg'
 import giraffePainting from '../assets/gallery/giraffe-painting.jpg'
 import instructor from '../assets/gallery/instructor.jpg'
+import { useLanguage } from '../i18n/LanguageContext'
 
+// Photo files in display order. "key" points to the caption in the translations.
 const photos = [
-  { src: paintingWoman, alt: 'Uczestniczka maluje obraz na sztalugach' },
-  { src: djSet, alt: 'DJ przy konsolecie podczas seta' },
-  { src: couple, alt: 'Para z namalowanymi obrazami czarnych kotów' },
-  { src: paintingHands, alt: 'Malowanie pędzlem na ciemnym płótnie' },
-  { src: delayAbamaArt, alt: 'Grafika Delay Abama' },
-  { src: studioWide, alt: 'Uczestnicy malują przy wspólnym stole w pracowni' },
-  { src: giraffePainting, alt: 'Obraz żyrafy z liśćmi monstery na sztalugach' },
-  { src: instructor, alt: 'Instruktorka pomaga uczestniczce podczas warsztatów' },
-  { src: studioDog, alt: 'Uczestniczka z pieskiem w pracowni malarskiej' },
+  { src: paintingWoman, key: 'paintingWoman' },
+  { src: djSet, key: 'djSet' },
+  { src: couple, key: 'couple' },
+  { src: paintingHands, key: 'paintingHands' },
+  { src: delayAbamaArt, key: 'delayAbamaArt' },
+  { src: studioWide, key: 'studioWide' },
+  { src: giraffePainting, key: 'giraffePainting' },
+  { src: instructor, key: 'instructor' },
+  { src: studioDog, key: 'studioDog' },
 ]
 
 function Gallery() {
+  const { t } = useLanguage()
+
   return (
     <section className="section section-gray" id="gallery">
       <div className="container">
-        <h2>Galeria</h2>
+        <h2>{t.gallery.title}</h2>
         <div className="gallery-grid">
           {photos.map((photo) => (
-            <figure className="gallery-item" key={photo.src}>
-              <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <figure className="gallery-item" key={photo.key}>
+              <img src={photo.src} alt={t.gallery.alts[photo.key]} loading="lazy" />
             </figure>
           ))}
         </div>

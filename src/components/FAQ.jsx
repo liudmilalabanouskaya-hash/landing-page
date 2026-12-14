@@ -1,29 +1,8 @@
 import { useState } from 'react'
-
-const questions = [
-  {
-    q: 'Gdzie odbywa się wydarzenie?',
-    a: 'Brzeska 18, Warszawa.',
-  },
-  {
-    q: 'Kiedy i o której godzinie?',
-    a: 'W sobotę 19.12, start o 14:00.',
-  },
-  {
-    q: 'Ile trwa warsztat?',
-    a: 'Około 2,5–3 godzin.',
-  },
-  {
-    q: 'Ile kosztuje udział i co jest wliczone w cenę?',
-    a: 'Udział kosztuje 120 zł. Wszystkie materiały, napoje, przekąski i prosecco są wliczone w cenę.',
-  },
-  {
-    q: 'Gdzie znajdę więcej informacji?',
-    a: 'Na Instagramie: @flexi_pl oraz @dj.delay_abama.',
-  },
-]
+import { useLanguage } from '../i18n/LanguageContext'
 
 function FAQ() {
+  const { t } = useLanguage()
   const [openIndex, setOpenIndex] = useState(null)
 
   const toggle = (index) => {
@@ -33,11 +12,11 @@ function FAQ() {
   return (
     <section className="section section-gray" id="faq">
       <div className="container narrow">
-        <h2>Najczęstsze pytania</h2>
-        {questions.map((item, index) => {
+        <h2>{t.faq.title}</h2>
+        {t.faq.items.map((item, index) => {
           const isOpen = openIndex === index
           return (
-            <div className={`faq-item ${isOpen ? 'open' : ''}`} key={item.q}>
+            <div className={`faq-item ${isOpen ? 'open' : ''}`} key={index}>
               <button
                 className="faq-question"
                 onClick={() => toggle(index)}

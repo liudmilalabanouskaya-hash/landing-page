@@ -1,28 +1,14 @@
-const schedule = [
-  {
-    time: '14:00',
-    title: 'Start warsztatu malowania',
-    text: 'Zaczynamy w sobotę 19.12 przy Brzeskiej 18.',
-  },
-  {
-    time: 'W trakcie',
-    title: 'DJ set',
-    text: 'Muzyka od dj.delay_abama podczas warsztatu.',
-  },
-  {
-    time: '16:30–17:00',
-    title: 'Zakończenie',
-    text: 'Całość trwa 2,5–3 godziny.',
-  },
-]
+import { useLanguage } from '../i18n/LanguageContext'
 
 function Program() {
+  const { t } = useLanguage()
+
   return (
     <section className="section section-dark" id="program">
       <div className="container">
-        <h2>Program</h2>
+        <h2>{t.program.title}</h2>
         <div className="timeline">
-          {schedule.map((item) => (
+          {t.program.items.map((item) => (
             <div className="timeline-item" key={item.title}>
               <div className="timeline-time">{item.time}</div>
               <div className="timeline-card">

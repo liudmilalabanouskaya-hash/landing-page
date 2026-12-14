@@ -157,6 +157,50 @@ h3 {
   background: var(--brown-soft);
 }
 
+/* ---------- Language switcher (plain text on the hero photo, just left of the logo) ---------- */
+
+.lang-switcher {
+  position: absolute;
+  top: 44px; /* upper part of the 96px logo that starts at 24px */
+  right: 132px; /* logo (24px + 96px wide) + a small gap */
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 3px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.lang-btn {
+  border: 0;
+  background: none;
+  color: var(--cream);
+  opacity: 0.8;
+  font-family: var(--font);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.lang-btn:hover {
+  opacity: 1;
+  color: var(--amber);
+}
+
+.lang-btn.active {
+  opacity: 1;
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lang-btn:focus-visible {
+  outline: 1px solid var(--amber);
+  outline-offset: 1px;
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -276,7 +320,7 @@ h3 {
 .countdown-title {
   margin: 0 0 4px;
   font-family: var(--font-serif);
-  font-size: 2.1rem;
+  font-size: 1.47rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--amber);
@@ -284,7 +328,7 @@ h3 {
 
 .countdown-text {
   margin: 0;
-  font-size: 2.1rem;
+  font-size: 1.47rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--cream);
@@ -299,7 +343,7 @@ h3 {
 
 .countdown-started {
   font-family: var(--font-serif);
-  font-size: 2.1rem;
+  font-size: 1.47rem;
   font-weight: 700;
   color: var(--amber);
 }
@@ -652,6 +696,18 @@ h3 {
 /* ---------- Mobile ---------- */
 
 @media (max-width: 600px) {
+  /* On phones there is no room beside the logo (the countdown is on the left), so it sits right under it */
+  .lang-switcher {
+    top: 96px;
+    right: 8px;
+    transform: none;
+  }
+
+  .lang-btn {
+    font-size: 0.56rem;
+    padding: 5px 8px;
+  }
+
   body {
     font-size: 16px;
   }
@@ -694,7 +750,7 @@ h3 {
   .countdown-title,
   .countdown-text,
   .countdown-started {
-    font-size: 1.3rem;
+    font-size: 0.91rem;
   }
 
   .hero-details {

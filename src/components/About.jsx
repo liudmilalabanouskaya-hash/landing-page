@@ -1,13 +1,14 @@
+import { useLanguage } from '../i18n/LanguageContext'
+
 function About() {
+  const { t } = useLanguage()
+
   return (
     <section className="section section-white" id="about">
       <div className="container narrow">
-        <h2>O wydarzeniu</h2>
-        <p>Noworoczne warsztaty malowania. Przytulna i luźna atmosfera.</p>
-        <p>
-          Warsztat trwa 2,5–3 godziny, a w tle gra DJ set. Wszystkie materiały,
-          napoje, przekąski i prosecco są wliczone w cenę: 120 zł.
-        </p>
+        <h2>{t.about.title}</h2>
+        <p>{t.about.p1}</p>
+        <p>{t.about.p2}</p>
       </div>
     </section>
   )

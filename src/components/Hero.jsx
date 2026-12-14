@@ -1,7 +1,11 @@
 import logo from '../assets/delay-abama-logo.png'
 import Countdown from './Countdown'
+import LanguageSwitcher from './LanguageSwitcher'
+import { useLanguage } from '../i18n/LanguageContext'
 
 function Hero() {
+  const { t } = useLanguage()
+
   const scrollToRegistration = () => {
     document.getElementById('registration').scrollIntoView({ behavior: 'smooth' })
   }
@@ -9,30 +13,31 @@ function Hero() {
   return (
     <section className="hero">
       <Countdown />
+      <LanguageSwitcher />
       <a
         className="hero-logo"
         href="https://www.instagram.com/dj.delay_abama"
         target="_blank"
         rel="noreferrer"
-        aria-label="Delay Abama na Instagramie"
+        aria-label={t.hero.logoLabel}
       >
         <img src={logo} alt="Delay Abama" />
       </a>
       <div className="container hero-content">
-        <p className="hero-tag">Noworoczne warsztaty</p>
+        <p className="hero-tag">{t.hero.tag}</p>
         <h1>
-          Warsztat malowania <span className="hero-plus">+ DJ set</span>
+          {t.hero.title} <span className="hero-plus">{t.hero.titlePlus}</span>
         </h1>
-        <p className="hero-subtitle">Przytulna i luźna atmosfera.</p>
+        <p className="hero-subtitle">{t.hero.subtitle}</p>
         <ul className="hero-details">
           <li>
-            <strong>Data</strong> 19.12, sobota, start o 14:00
+            <strong>{t.hero.dateLabel}</strong> {t.hero.date}
           </li>
           <li>
-            <strong>Miejsce</strong> Brzeska 18, Warszawa
+            <strong>{t.hero.placeLabel}</strong> {t.hero.place}
           </li>
           <li>
-            <strong>Instagram</strong>
+            <strong>{t.hero.instagramLabel}</strong>
             <a href="https://www.instagram.com/flexi_pl" target="_blank" rel="noreferrer">
               @flexi_pl
             </a>
@@ -43,7 +48,7 @@ function Hero() {
           </li>
         </ul>
         <button className="btn btn-light" onClick={scrollToRegistration}>
-          Zapisz się
+          {t.hero.button}
         </button>
       </div>
     </section>
